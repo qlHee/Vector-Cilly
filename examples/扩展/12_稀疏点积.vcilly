@@ -1,0 +1,5 @@
+print("稀疏点积")
+v = sparse([1, 0, 3, 0])
+w = sparse([0, 5, 2, 0])
+print("dot(v, w) =", dot(v, w))
+

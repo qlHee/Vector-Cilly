@@ -1,0 +1,9 @@
+print("类 MATLAB / NumPy 语法")
+v = 1:2:9
+A = [1, 2, 3; 4, 5, 6]
+print("1:2:9 =", v)
+print("A =", A)
+print("A[:, 1] =", A[:, 1])
+print("v .^ 2 =", v .^ 2)
+print("ones(2, 3) .* 7 =", ones(2, 3) .* 7)
+

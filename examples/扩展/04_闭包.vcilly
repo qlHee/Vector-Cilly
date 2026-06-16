@@ -1,0 +1,7 @@
+print("闭包")
+func make_adder(n) {
+    return func(x) { return x + n }
+}
+add10 = make_adder(10)
+print("add10(5) =", add10(5))
+

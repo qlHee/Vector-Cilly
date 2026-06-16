@@ -1,0 +1,6 @@
+print("常量折叠优化")
+x = 2 + 3 * 4
+y = not false
+print("x =", x)
+print("y =", y)
+

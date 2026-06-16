@@ -1,0 +1,8 @@
+print("for 遍历矩阵行")
+M = [1, 2; 3, 4; 5, 6]
+total = 0
+for (row in M) {
+    total = total + sum(row)
+}
+print("矩阵所有元素之和 =", total)
+

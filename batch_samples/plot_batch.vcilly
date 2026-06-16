@@ -1,0 +1,5 @@
+x = 1:6
+y = x .^ 2
+plot(x, y, "final_task/output/batch_plot.svg")
+print("plot generated")
+

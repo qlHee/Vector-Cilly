@@ -1,0 +1,7 @@
+print("向量自动微分")
+w = variable([1, 2, 3])
+loss = sum(w .^ 2)
+print("loss = sum(w .^ 2)")
+print("value(loss) =", value(loss))
+print("grad(loss, w) =", grad(loss, w))
+

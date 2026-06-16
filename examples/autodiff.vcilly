@@ -1,0 +1,5 @@
+x = variable(2)
+y = exp(x) + x ** 3 - log(x)
+print(value(y))
+print(grad(y, x))
+

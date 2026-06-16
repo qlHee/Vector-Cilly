@@ -1,0 +1,8 @@
+print("向量定义与加减")
+u = [1, 2, 3]
+v = [4, 5, 6]
+print("u =", u)
+print("v =", v)
+print("u + v =", u + v)
+print("v - u =", v - u)
+

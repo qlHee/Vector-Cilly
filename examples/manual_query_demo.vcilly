@@ -1,0 +1,9 @@
+// Code area: define variables and formulas here.
+// Query area can ask for value(y), grad(y, x), A * B, inverse(A), etc.
+
+x = variable(2)
+y = exp(x) + x ** 3 - log(x)
+
+A = [1, 2; 3, 4]
+B = [5, 6; 7, 8]
+

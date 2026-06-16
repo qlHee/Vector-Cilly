@@ -1,0 +1,83 @@
+// Vector Cilly classroom showcase.
+// This single program demonstrates every major feature.
+
+print("=== 1. scalar / vector / matrix / tensor values ===")
+s = 2 + 3 * 4
+v = [1, 2, 3]
+A = [1, 2; 3, 4]
+B = [5, 6; 7, 8]
+T = [[[1, 2], [3, 4]], [[5, 6], [7, 8]]]
+print("scalar:", s)
+print("vector:", v)
+print("matrix A:", A)
+print("tensor T shape:", shape(T))
+
+print("=== 2. linear algebra operators ===")
+print("A + B:", A + B)
+print("B - A:", B - A)
+print("A * B matrix multiplication:", A * B)
+print("A * [10, 20] matrix-vector:", A * [10, 20])
+print("[1, 2, 3] * [4, 5, 6] vector dot by operator:", [1, 2, 3] * [4, 5, 6])
+print("dot([1,2,3],[4,5,6]):", dot([1, 2, 3], [4, 5, 6]))
+print("2 * A scalar multiplication:", 2 * A)
+
+print("=== 3. transpose / inverse / determinant ===")
+print("A transpose by postfix A':", A')
+print("transpose(A):", transpose(A))
+print("inverse(A):", inverse(A))
+print("det(A):", det(A))
+print("A * inverse(A):", A * inverse(A))
+
+print("=== 4. MATLAB / NumPy style syntax ===")
+r1 = 1:5
+r2 = 1:2:9
+print("1:5 range:", r1)
+print("1:2:9 range:", r2)
+print("A[0, 1] index:", A[0, 1])
+print("A[:, 1] column slice:", A[:, 1])
+print("r1 .^ 2 element-wise power:", r1 .^ 2)
+print("r1 .* 10 element-wise multiply:", r1 .* 10)
+print("zeros(2,3):", zeros(2, 3))
+print("ones(2,3):", ones(2, 3))
+print("eye(3):", eye(3))
+print("linspace(0,1,5):", linspace(0, 1, 5))
+print("reshape(1:6, 2, 3):", reshape(1:6, 2, 3))
+
+print("=== 5. tensor operations ===")
+print("T:", T)
+print("shape(T):", shape(T))
+print("sum(T):", sum(T))
+print("permute(T, [2, 1, 0]):", permute(T, [2, 1, 0]))
+
+print("=== 6. automatic differentiation ===")
+x = variable(3)
+y = x * x + sin(x)
+print("y = x*x + sin(x), x = 3")
+print("value(y):", value(y))
+print("grad(y, x):", grad(y, x))
+
+u = variable(2)
+z = exp(u) + u ** 3 - log(u)
+print("z = exp(u) + u**3 - log(u), u = 2")
+print("value(z):", value(z))
+print("grad(z, u):", grad(z, u))
+
+print("=== 7. control flow in the interpreter ===")
+i = 1
+acc = 0
+while (i <= 5) {
+    acc = acc + i
+    i = i + 1
+}
+if (acc == 15) {
+    print("while/if result:", acc)
+} else {
+    print("control flow failed")
+}
+
+print("=== 8. plotting support ===")
+plot(r1, r1 .^ 2, "final_task/output/classroom_line.svg")
+imshow(A * B, "final_task/output/classroom_heatmap.svg")
+print("generated SVG:", "final_task/output/classroom_line.svg")
+print("generated SVG:", "final_task/output/classroom_heatmap.svg")
+

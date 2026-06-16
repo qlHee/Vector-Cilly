@@ -1,0 +1,7 @@
+print("for 循环")
+total = 0
+for (x in 1:5) {
+    total = total + x
+}
+print("1 + 2 + 3 + 4 + 5 =", total)
+

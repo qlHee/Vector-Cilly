@@ -1,0 +1,7 @@
+print("自动求导")
+x = variable(2)
+y = exp(x) + x ** 3 - log(x)
+print("y = exp(x) + x ** 3 - log(x), x = 2")
+print("value(y) =", value(y))
+print("grad(y, x) =", grad(y, x))
+

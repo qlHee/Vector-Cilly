@@ -1,0 +1,60 @@
+// Vector Cilly extended-features demo.
+// Shows user functions + recursion, for/break/continue, logical operators,
+// lambdas/closures, matrix autodiff, and indexed assignment.
+
+print("=== user-defined functions & recursion ===")
+func factorial(n) {
+    if (n <= 1) { return 1 }
+    return n * factorial(n - 1)
+}
+func fib(n) {
+    if (n < 2) { return n }
+    return fib(n - 1) + fib(n - 2)
+}
+print("factorial(5):", factorial(5))
+print("fib(10):", fib(10))
+
+print("=== for loop with break / continue ===")
+total = 0
+for (k in 1:10) {
+    if (k == 4) { continue }
+    if (k > 7) { break }
+    total = total + k
+}
+print("sum 1..7 skipping 4:", total)
+
+print("=== iterate matrix rows ===")
+M = [1, 2; 3, 4; 5, 6]
+rowsum = 0
+for (row in M) {
+    rowsum = rowsum + sum(row)
+}
+print("sum of all entries via row iteration:", rowsum)
+
+print("=== logical operators & short-circuit ===")
+print("(2 > 1) and (3 > 2):", (2 > 1) and (3 > 2))
+print("false or not false:", false or not false)
+
+print("=== higher-order functions / closures ===")
+func make_adder(n) {
+    return func(x) { return x + n }
+}
+add10 = make_adder(10)
+print("make_adder(10)(5):", add10(5))
+
+func apply_twice(f, x) {
+    return f(f(x))
+}
+print("apply_twice(add10, 1):", apply_twice(add10, 1))
+
+print("=== matrix / vector autodiff ===")
+w = variable([1, 2, 3])
+loss = sum(w .^ 2)
+print("loss = sum(w .^ 2), w = [1,2,3]")
+print("value(loss):", value(loss))
+print("grad(loss, w):", grad(loss, w))
+
+print("=== indexed assignment ===")
+A = [1, 2; 3, 4]
+A[0, 1] = 99
+print("A after A[0,1]=99:", A)

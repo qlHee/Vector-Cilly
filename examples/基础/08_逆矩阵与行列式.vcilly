@@ -1,0 +1,7 @@
+print("逆矩阵与行列式")
+A = [1, 2; 3, 4]
+print("A =", A)
+print("inverse(A) =", inverse(A))
+print("det(A) =", det(A))
+print("A * inverse(A) =", A * inverse(A))
+

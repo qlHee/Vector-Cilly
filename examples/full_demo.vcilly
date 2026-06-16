@@ -1,0 +1,32 @@
+// Direction 3: vector, matrix, tensor and extension demo.
+
+A = [1, 2; 3, 4]
+B = [5, 6; 7, 8]
+C = A * B
+print("matrix multiplication:", C)
+print("transpose:", A')
+print("inverse:", inverse(A))
+print("dot:", dot([1, 2, 3], [4, 5, 6]))
+
+// NumPy/MATLAB-like syntax: range, indexing, slicing, element-wise operators.
+v = 1:5
+print("range:", v)
+print("element-wise square:", v .^ 2)
+print("A[0,1]:", A[0, 1])
+print("A[:,1]:", A[:, 1])
+
+// Tensor operations.
+T = [[[1, 2], [3, 4]], [[5, 6], [7, 8]]]
+print("tensor shape:", shape(T))
+print("permute tensor:", permute(T, [2, 1, 0]))
+
+// Automatic differentiation.
+x = variable(3)
+y = x * x + sin(x)
+print("y value:", value(y))
+print("dy/dx:", grad(y, x))
+
+// Plotting support: SVG files are generated in final_task/output.
+plot(v, "final_task/output/vector_plot.svg")
+imshow(C, "final_task/output/matrix_heatmap.svg")
+

@@ -1,0 +1,9 @@
+print("break 与 continue")
+total = 0
+for (x in 1:10) {
+    if (x == 4) { continue }
+    if (x > 7) { break }
+    total = total + x
+}
+print("1..7 跳过 4 的和 =", total)
+

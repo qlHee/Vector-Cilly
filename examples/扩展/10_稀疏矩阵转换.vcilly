@@ -1,0 +1,8 @@
+print("稀疏矩阵转换")
+A = [1, 0, 0; 0, 0, 2; 0, 3, 0]
+S = sparse(A)
+print("A =", A)
+print("sparse(A) =", S)
+print("nnz(S) =", nnz(S))
+print("dense(S) =", dense(S))
+

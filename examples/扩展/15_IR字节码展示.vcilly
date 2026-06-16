@@ -1,0 +1,6 @@
+print("IR / 字节码展示")
+func square(x) {
+    return x * x
+}
+print("square(6) =", square(6))
+

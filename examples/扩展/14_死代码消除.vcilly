@@ -1,0 +1,12 @@
+print("死代码消除")
+func f() {
+    return 1
+    print("这一行 return 后不可达")
+}
+if (false) {
+    print("这个分支不会执行")
+} else {
+    print("只保留可执行分支")
+}
+print("f() =", f())
+

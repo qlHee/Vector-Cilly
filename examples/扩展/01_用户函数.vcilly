@@ -1,0 +1,6 @@
+print("用户自定义函数")
+func add(a, b) {
+    return a + b
+}
+print("add(3, 4) =", add(3, 4))
+

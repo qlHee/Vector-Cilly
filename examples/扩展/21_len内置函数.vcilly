@@ -1,0 +1,6 @@
+print("len 内置函数")
+v = [10, 20, 30, 40]
+text = "cilly"
+print("len(v) =", len(v))
+print("len(text) =", len(text))
+

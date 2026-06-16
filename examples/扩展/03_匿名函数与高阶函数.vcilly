@@ -1,0 +1,7 @@
+print("匿名函数与高阶函数")
+func apply_twice(f, x) {
+    return f(f(x))
+}
+inc = func(x) { return x + 1 }
+print("apply_twice(inc, 10) =", apply_twice(inc, 10))
+

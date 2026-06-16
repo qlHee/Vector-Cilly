@@ -1,0 +1,7 @@
+print("矩阵乘向量")
+A = [1, 2; 3, 4]
+x = [10, 20]
+print("A =", A)
+print("x =", x)
+print("A * x =", A * x)
+

@@ -1,0 +1,5 @@
+print("逻辑运算与短路")
+print("(2 > 1) and (3 > 2) =", (2 > 1) and (3 > 2))
+print("false or not false =", false or not false)
+print("(1 > 2) or (2 > 1) =", (1 > 2) or (2 > 1))
+

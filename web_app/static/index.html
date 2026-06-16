@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vector Cilly Workbench</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <h1>Vector Cilly Workbench</h1>
+          <p>线性代数语言解释器 · Token · AST · 批量运行 · SVG 可视化</p>
+        </div>
+        <div class="status" id="status">Ready</div>
+      </header>
+
+      <main class="workspace">
+        <section class="editor-pane" aria-label="代码输入">
+          <div class="pane-head">
+            <div>
+              <h2>代码</h2>
+              <span id="currentExample" hidden>自定义输入</span>
+            </div>
+            <div class="toolbar">
+              <select id="exampleSelect" title="选择示例">
+                <option value="">选择示例</option>
+              </select>
+              <select id="backendSelect" title="选择执行后端">
+                <option value="interpreter">树遍历解释器</option>
+                <option value="vm">字节码 VM</option>
+              </select>
+              <button id="runBtn" title="运行代码">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+                运行
+              </button>
+            </div>
+          </div>
+
+          <textarea id="codeEditor" spellcheck="false"></textarea>
+
+          <div class="query-panel">
+            <div class="query-head">
+              <div>
+                <h2>求值表达式</h2>
+                <p>每行写一个想查看的值，例如 <code>value(y)</code> 或 <code>grad(y, x)</code>。</p>
+              </div>
+              <button id="clearQueryBtn" title="清空求值区">清空</button>
+            </div>
+            <textarea id="queryEditor" spellcheck="false" placeholder="value(y)&#10;grad(y, x)"></textarea>
+          </div>
+
+          <div class="snippet-bar" aria-label="常用片段">
+            <button data-snippet="matrix">矩阵</button>
+            <button data-snippet="autodiff">求导</button>
+            <button data-snippet="tensor">张量</button>
+            <button data-snippet="plot">绘图</button>
+          </div>
+
+          <div class="batch-panel">
+            <div>
+              <h2>批量文件</h2>
+              <p>选择多个 `.vcilly` 或文本文件，网页会逐个运行并汇总结果。</p>
+            </div>
+            <label class="file-drop" for="fileInput">
+              <input id="fileInput" type="file" multiple accept=".vcilly,.txt" />
+              <span>选择文件</span>
+            </label>
+            <button id="batchBtn" title="批量运行">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v4H4zM4 11h16v8H4z"></path></svg>
+              批量运行
+            </button>
+          </div>
+        </section>
+
+        <section class="result-pane" aria-label="运行结果">
+          <div class="tabs" role="tablist">
+            <button class="active" data-tab="output">输出</button>
+            <button data-tab="tokens">Token</button>
+            <button data-tab="ast">AST</button>
+            <button data-tab="ir">IR / 字节码</button>
+            <button data-tab="batch">批量</button>
+            <button data-tab="plots">图像</button>
+          </div>
+
+          <div class="tab-panel active" id="tab-output">
+            <div class="metric-row">
+              <div>
+                <span>状态</span>
+                <strong id="runState">未运行</strong>
+              </div>
+              <div>
+                <span>求值项数</span>
+                <strong id="queryCount">0</strong>
+              </div>
+              <div>
+                <span>Print 行数</span>
+                <strong id="printCount">0</strong>
+              </div>
+              <div>
+                <span>优化(折叠/删除)</span>
+                <strong id="optStat">0 / 0</strong>
+              </div>
+            </div>
+            <div id="queryResults" class="query-results empty">求值结果会显示在这里。</div>
+            <pre id="stdoutBox"></pre>
+          </div>
+
+          <div class="tab-panel" id="tab-tokens">
+            <pre id="tokensBox"></pre>
+          </div>
+
+          <div class="tab-panel" id="tab-ast">
+            <pre id="astBox"></pre>
+          </div>
+
+          <div class="tab-panel" id="tab-ir">
+            <pre id="irBox"></pre>
+          </div>
+
+          <div class="tab-panel" id="tab-batch">
+            <div id="batchSummary" class="empty">尚未批量运行。</div>
+          </div>
+
+          <div class="tab-panel" id="tab-plots">
+            <div id="plotGrid" class="plot-grid"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

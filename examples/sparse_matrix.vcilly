@@ -1,0 +1,40 @@
+// Vector Cilly sparse-matrix demo.
+// Shows sparse() / dense() conversion, sparse arithmetic that stays sparse,
+// sparse matrix multiplication, sparse dot product, and a large matmul that
+// only stores its non-zero entries.
+
+print("=== sparse() / dense() round-trip ===")
+A = [1, 0, 0; 0, 0, 2; 0, 3, 0]
+S = sparse(A)
+print("dense A:", A)
+print("sparse S:", S)
+print("nnz(S):", nnz(S))
+print("dense(S):", dense(S))
+
+print("=== sparse + sparse stays sparse ===")
+T = sparse([0, 5; 0, 2])
+U = sparse([1, 0; 0, 2])
+print("S2 + T2:", T + U)
+
+print("=== scalar * sparse stays sparse ===")
+print("3 * U:", 3 * U)
+
+print("=== sparse matrix multiplication ===")
+B = [0, 5, 0; 0, 0, 6; 7, 0, 0]
+P = sparse(A) * sparse(B)
+print("sparse(A) * sparse(B):", P)
+print("dense product:", dense(P))
+
+print("=== sparse dot product ===")
+print("dot(sparse v, sparse w):", dot(sparse([1, 0, 3, 0]), sparse([0, 5, 2, 0])))
+
+print("=== large diagonal sparse matrix ===")
+n = 30
+D = zeros(n, n)
+for (i in 0:(n - 1)) {
+    D[i, i] = i + 1
+}
+SD = sparse(D)
+print("nnz of 30x30 diagonal:", nnz(SD))
+PD = SD * SD
+print("(SD * SD)[5,5] should be 36:", dense(PD)[5, 5])

@@ -1,0 +1,8 @@
+print("绘图输出 SVG")
+x = 1:8
+y = x .^ 2
+plot(x, y, "output/演示_折线图.svg")
+imshow([1, 2; 3, 4], "output/演示_热力图.svg")
+print("已生成 output/演示_折线图.svg")
+print("已生成 output/演示_热力图.svg")
+
